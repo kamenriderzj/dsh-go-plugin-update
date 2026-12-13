@@ -77,8 +77,9 @@ npm test
 node /path/to/dsh-go/sdk/plugin-kit/bin/check.mjs . --load
 ```
 
-## 发布前注意
+## 收录与发布
 
-- 发布到 npm 前把 `name`、`repository`、`author` 改成你自己的，去掉 `"private": true`。
-- 仓库添加 `dsh-plugin` topic，并保证 npm 包的 `repository` 回链到公开仓库，才能被 dshfind 发现索引收录。
-- 不收集、不上传密钥或令牌；注册表只读取公开包元数据。
+- 仓库：<https://github.com/kamenriderzj/dsh-go-plugin-update>（公开，MIT）。
+- 要被 dshfind / 插件市场索引：仓库添加 `dsh-plugin` topic；发布到 npm 后，包的 `repository` 字段回链本仓库。
+- 发布 npm：先 `npm pack --ignore-scripts` 核对 tarball 内容，再 `npm publish --access public`；发布前确认 `name`、`author`、`repository` 与本仓库一致。
+- 本插件不收集、不上传密钥或令牌；注册表只读取公开包元数据。
