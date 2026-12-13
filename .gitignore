@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+*.log
+# 运行时快照与本地状态（不要提交）
+snapshots/
+state.json
